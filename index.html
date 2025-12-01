@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我们的时光胶囊 - 一周年纪念</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .photo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        .photo-number,
+        .photo-desc {
+            position: relative;
+            z-index: 2;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 5px 10px;
+            border-radius: 10px;
+            margin: 5px;
+        }
+
+        .photo-item {
+            position: relative;
+            /* 移除原有的背景色 */
+            background: transparent;
+        }
+
+        /* 密码锁页面 */
+        .password-page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(45deg, #ff6b6b, #ee5a52);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .lock-container {
+            text-align: center;
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            max-width: 90%;
+            width: 400px;
+        }
+
+        .lock-icon {
+            font-size: 4rem;
+            margin-bottom: 2rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .password-input {
+            padding: 15px 20px;
+            font-size: 1.2rem;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 25px;
+            margin: 1rem 0;
+            width: 100%;
+            text-align: center;
+            outline: none;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            transition: all 0.3s ease;
+        }
+
+        .password-input:focus {
+            border-color: #ff6b6b;
+            box-shadow: 0 0 20px rgba(255, 107, 107, 0.3);
+            transform: scale(1.05);
+        }
+
+        .unlock-btn {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            background: white;
+            color: #ff6b6b;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 1rem;
+            font-weight: bold;
+        }
+
+        .unlock-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            background: #f8f9fa;
+        }
+
+        .unlock-btn:active {
+            transform: translateY(0);
+        }
+
+        .error-message {
+            color: #ffebee;
+            margin-top: 1rem;
+            font-size: 1rem;
+            min-height: 20px;
+        }
+
+        /* 朦胧爱心背景 */
+        .blurred-hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            opacity: 0.3;
+            filter: blur(3px);
+            z-index: -1;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff1744;
+            font-size: 2rem;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+            }
+        }
+
+        /* 主内容页面 */
+        .main-content {
+            display: none;
+            min-height: 100vh;
+        }
+
+        .section {
+            min-height: 100vh;
+            padding: 80px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* 封面页样式 */
+        .cover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .big-heart {
+            font-size: 8rem;
+            color: #ff1744;
+            margin: 2rem 0;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 1s ease;
+        }
+
+        .big-heart.show {
+            opacity: 1;
+            transform: scale(1);
+            animation: heartBeat 2s ease-in-out;
+        }
+
+        .cover h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .cover h2 {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            font-size: 1.2rem;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+
+        /* 时间轴样式 */
+        .timeline-section {
+            background: #f8f9fa;
+        }
+
+        .timeline {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #ff6b6b;
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            margin: 50px 0;
+            position: relative;
+            width: 100%;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: 0;
+            margin-right: 55%;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: 55%;
+            margin-right: 0;
+            text-align: left;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .timeline-date {
+            color: #ff6b6b;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .timeline-icon {
+            position: absolute;
+            left: 50%;
+            top: 20px;
+            transform: translateX(-50%);
+            background: #ff6b6b;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        /* 照片墙样式 - 修复版 */
+        .gallery-section {
+            background: linear-gradient(45deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 80px 10px;
+        }
+
+        .gallery-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #ff6b6b;
+            padding: 0 20px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 10px;
+        }
+
+        /* 平板适配 */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .gallery {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 18px;
+            }
+        }
+
+        /* 手机适配 */
+        @media (max-width: 768px) {
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+                padding: 0 15px;
+            }
+
+            .gallery-title {
+                font-size: 2rem;
+                margin-bottom: 2rem;
+            }
+
+            .gallery-section {
+                padding: 60px 5px;
+            }
+        }
+
+        /* 小屏手机适配 */
+        @media (max-width: 480px) {
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+                padding: 0 10px;
+            }
+
+            .gallery-title {
+                font-size: 1.8rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .gallery-section {
+                padding: 50px 5px;
+            }
+        }
+
+        .photo-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            aspect-ratio: 1;
+            background: linear-gradient(45deg, #f0f0f0, #e0e0e0);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 0.95rem;
+            text-align: center;
+            padding: 10px;
+            min-height: 200px;
+        }
+
+        .photo-item:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+        }
+
+        .photo-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ff6b6b;
+            margin-bottom: 8px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .photo-desc {
+            font-size: 0.85rem;
+            line-height: 1.3;
+            padding: 0 5px;
+        }
+
+        .photo-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+            color: white;
+            padding: 25px 15px 15px;
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .photo-item:hover .photo-caption {
+            transform: translateY(0);
+        }
+
+        /* 超小屏幕优化 */
+        @media (max-width: 360px) {
+            .photo-item {
+                min-height: 160px;
+                font-size: 0.8rem;
+            }
+
+            .photo-number {
+                font-size: 1.5rem;
+                margin-bottom: 5px;
+            }
+
+            .photo-desc {
+                font-size: 0.75rem;
+            }
+
+            .photo-caption {
+                padding: 20px 10px 10px;
+                font-size: 0.8rem;
+            }
+        }
+
+        /* 情书样式 */
+        .letter-section {
+            background: #fff5f5;
+            position: relative;
+        }
+
+        .letter-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .letter-header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #ff6b6b;
+        }
+
+        .typewriter-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            min-height: 300px;
+            border-left: 3px solid #ff6b6b;
+            padding-left: 20px;
+            margin-bottom: 30px;
+        }
+
+        .continue-btn {
+            display: none;
+            margin: 20px auto;
+            padding: 15px 30px;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .continue-btn:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+        }
+
+        .love-popup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            z-index: 1000;
+            font-size: 2rem;
+            color: #ff6b6b;
+        }
+
+        /* 结尾页样式 */
+        .ending-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .future-timeline {
+            max-width: 600px;
+            margin: 40px auto;
+            text-align: left;
+        }
+
+        .future-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 4px solid #ff6b6b;
+        }
+
+        .unfinished {
+            opacity: 0.7;
+            font-style: italic;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .cover h1 {
+                font-size: 2rem;
+            }
+
+            .big-heart {
+                font-size: 5rem;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-content,
+            .timeline-item:nth-child(even) .timeline-content {
+                margin-left: 60px;
+                margin-right: 0;
+                text-align: left;
+            }
+
+            .timeline-icon {
+                left: 20px;
+                transform: translateX(-50%);
+            }
+
+            .letter-container {
+                padding: 20px;
+                margin: 0 10px;
+            }
+
+            .typewriter-text {
+                font-size: 1rem;
+            }
+
+            .lock-container {
+                padding: 30px 20px;
+                width: 350px;
+            }
+        }
+
+        /* 导航栏 */
+        .nav-dots {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+        }
+
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            margin: 10px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-dot.active {
+            background: #ff6b6b;
+            transform: scale(1.3);
+        }
+
+        /* 隐藏滚动条但保持功能 */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #ff6b6b;
+            border-radius: 3px;
+        }
+
+        /* 确保输入框在最顶层 */
+        .password-input {
+            position: relative;
+            z-index: 10001;
+        }
+
+        .unlock-btn {
+            position: relative;
+            z-index: 10001;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 密码锁页面 -->
+    <div class="password-page" id="passwordPage">
+        <div class="blurred-hearts">
+            <div class="heart" style="top: 10%; left: 10%;">❤️</div>
+            <div class="heart" style="top: 20%; right: 15%; animation-delay: -1s;">❤️</div>
+            <div class="heart" style="top: 60%; left: 20%; animation-delay: -2s;">❤️</div>
+            <div class="heart" style="bottom: 20%; right: 10%; animation-delay: -3s;">❤️</div>
+            <div class="heart" style="bottom: 40%; left: 15%; animation-delay: -4s;">❤️</div>
+            <div class="heart" style="top: 40%; right: 25%; animation-delay: -5s;">❤️</div>
+        </div>
+
+        <div class="lock-container">
+            <div class="lock-icon">
+                <i class="fas fa-lock"></i>
+            </div>
+            <h2>请输入爱的密码</h2>
+            <input type="text" class="password-input" id="passwordInput" placeholder="输入密码" autofocus>
+            <button class="unlock-btn" onclick="checkPassword()">解锁我们的回忆</button>
+            <div class="error-message" id="errorMessage"></div>
+        </div>
+    </div>
+
+    <!-- 主内容 -->
+    <div class="main-content" id="mainContent">
+        <!-- 导航点 -->
+        <div class="nav-dots">
+            <div class="nav-dot active" onclick="scrollToSection(0)"></div>
+            <div class="nav-dot" onclick="scrollToSection(1)"></div>
+            <div class="nav-dot" onclick="scrollToSection(2)"></div>
+            <div class="nav-dot" onclick="scrollToSection(3)"></div>
+            <div class="nav-dot" onclick="scrollToSection(4)"></div>
+        </div>
+
+        <!-- 封面页 -->
+        <section class="section cover" id="cover">
+            <h1 class="animate__animated animate__heartBeat">大宝 ❤️ 小宝</h1>
+            <h2>一周年快乐 · 365天</h2>
+            <div class="big-heart" id="bigHeart">❤️</div>
+            <p>↓ 向下滑动打开我们的时光胶囊 ↓</p>
+            <div class="scroll-hint">
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </section>
+
+        <!-- 时间轴 -->
+        <div class="section timeline-section" id="timeline">
+            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 3rem; color: #ff6b6b;">我们的时光轨迹</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-icon"><i class="fas fa-calendar-alt"></i></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">2024.3.24 初次见面</div>
+                        <p>我听你们闲聊，我第一次勇敢的说出能不能带我一个玩一会~ 🍦</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-icon"><i class="fas fa-film"></i></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">2024.3.25 再次战斗</div>
+                        <p>我英勇钢枪的我，出门没走多远就变成了小鸡</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-icon"><i class="fas fa-sun"></i></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">2024.4.xx 不知某天</div>
+                        <p>只剩我们两个人一起打游戏啦，每天研究各种各样的玩法哈哈哈哈那段时光好开心</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-icon"><i class="fas fa-birthday-cake"></i></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">2024.5.xx 不知某天</div>
+                        <p>我每天晚上一到九点，就给你发鳄鱼探头的表情包，你老说她说恐龙一点都不像鳄鱼哈哈哈哈哈哈哈哈</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-icon"><i class="fas fa-umbrella"></i></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">2024.10.11 上线单挑</div>
+                        <p>和平精英上线了单挑模式，那时候你还老打不过我，穿绿色的小衣服躲在草里当老六！</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-icon"><i class="fas fa-home"></i></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">2024.12.1 梦开始的地方</div>
+                        <p>嘿嘿，我一个人悄悄跑去操场，带着蓝牙耳机，跟你谈天说地聊了好多好多，嘻嘻还有最关键的，爷不说了</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-icon"><i class="fas fa-gift"></i></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">2025.4.3 最开心的生日</div>
+                        <p>我说我给你点了奶茶🧋，嘻嘻，实际上自己是外卖员特地打车过来，结果被逮了，挨了骂，见面被揍一顿，老实了</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-icon"><i class="fas fa-star"></i></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">2025.4.4 第一次看电影</div>
+                        <p>我们看了一部爱情片，我们坐在电影院的最后一排嘿嘿，牵着手看完了，以后还要看好多好多电影</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-icon"><i class="fas fa-star"></i></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">2025.4.19 第一次用情侣手机壳</div>
+                        <p>我是蓝色的小猫，你是粉色的小猫，我们一人拿半颗心，拼在一起就是一整颗，你还说吃洋葱圈，吃着吃着小戒指吃出来了</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-icon"><i class="fas fa-star"></i></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">2025.6.22 我们一起画娃娃</div>
+                        <p>我3D打印了两个HelloKitty，结果我们俩画的有一点点丑哈哈哈哈哈哈哈哈，还做了手印画好开心嘻嘻</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-icon"><i class="fas fa-star"></i></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">2025.12.1</div>
+                    <p>未完待续~~</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    </section>
+    <!-- 照片墙 - 带图片版本 -->
+    <section class="section gallery-section" id="gallery">
+        <h2 class="gallery-title">美好瞬间定格</h2>
+        <div class="gallery">
+            <!-- 第1张照片 -->
+            <div class="photo-item">
+                <img src="images/photo1.jpg" alt="初次约会合影" class="photo-img">
+                <div class="photo-number">1</div>
+                <div class="photo-desc">初次见面</div>
+                <div class="photo-caption">我鼓起勇气说可不可以加我一个</div>
+            </div>
+
+            <!-- 第2张照片 -->
+            <div class="photo-item">
+                <img src="images/photo2.jpg" alt="海边日出" class="photo-img">
+                <div class="photo-number">2</div>
+                <div class="photo-desc">单挑开始</div>
+                <div class="photo-caption">呆呆的</div>
+            </div>
+
+            <!-- 第3张照片 -->
+            <div class="photo-item">
+                <img src="images/photo3.jpg" alt="生日惊喜" class="photo-img">
+                <div class="photo-number">3</div>
+                <div class="photo-desc">见大宝</div>
+                <div class="photo-caption">嘻嘻</div>
+            </div>
+
+            <!-- 第4张照片 -->
+            <div class="photo-item">
+                <img src="images/photo4.jpg" alt="雨中漫步" class="photo-img">
+                <div class="photo-number">4</div>
+                <div class="photo-desc">第一顿饭</div>
+                <div class="photo-caption">最美的不是下雨天，是和你一起躲雨的屋檐</div>
+            </div>
+
+            <!-- 第5张照片 -->
+            <div class="photo-item">
+                <img src="images/photo5.jpg" alt="日常搞怪" class="photo-img">
+                <div class="photo-number">5</div>
+                <div class="photo-desc">第一张电影票</div>
+                <div class="photo-caption">你笑起来的样子，是我见过最美的风景</div>
+            </div>
+
+            <!-- 第6张照片 -->
+            <div class="photo-item">
+                <img src="images/photo6.jpg" alt="温馨拥抱" class="photo-img">
+                <div class="photo-number">6</div>
+                <div class="photo-desc">两百天啦</div>
+                <div class="photo-caption">世界再大，大不过你的怀抱</div>
+            </div>
+
+            <!-- 第7张照片 -->
+            <div class="photo-item">
+                <img src="images/photo7.jpg" alt="节日庆祝" class="photo-img">
+                <div class="photo-number">7</div>
+                <div class="photo-desc">我们俩</div>
+                <div class="photo-caption">有你的节日才叫过节</div>
+            </div>
+
+            <!-- 第8张照片 -->
+            <div class="photo-item">
+                <img src="images/photo8.jpg" alt="未来约定" class="photo-img">
+                <div class="photo-number">8</div>
+                <div class="photo-desc">就是今天</div>
+                <div class="photo-caption">期待与你创造更多回忆</div>
+            </div>
+        </div>
+    </section>
+    <!-- 情书页 -->
+    <section class="section letter-section" id="letter">
+        <div class="letter-container">
+            <div class="letter-header">
+                <h2><i class="fas fa-envelope"></i> 写给最爱的你</h2>
+            </div>
+            <div class="typewriter-text" id="typewriterText"></div>
+            <button class="continue-btn" id="continueBtn" onclick="showLove()">继续阅读</button>
+        </div>
+    </section>
+
+    <!-- 结尾页 -->
+    <section class="section ending-section" id="ending">
+        <h2 style="font-size: 2.5rem; margin-bottom: 2rem;">未完待续...</h2>
+        <p style="font-size: 1.3rem; margin-bottom: 3rem; animation: pulse 2s infinite;">
+            <i class="fas fa-infinity"></i> 我们的故事还在继续
+        </p>
+
+        <div class="future-timeline">
+            <h3 style="margin-bottom: 2rem;">未来的时光胶囊</h3>
+            <div class="future-item unfinished">
+                <strong>下周：</strong> 见面咯！
+            </div>
+            <div class="future-item unfinished">
+                <strong>明年今日：</strong> 两周年纪念日怎么庆祝呢？
+            </div>
+            <div class="future-item unfinished">
+                <strong>五年后：</strong> 也许我们已经...
+            </div>
+            <div class="future-item unfinished">
+                <strong>十年后：</strong> 回望今天，一定会觉得珍贵
+            </div>
+            <div class="future-item">
+                我会不定期更新这个网站，记录我们的每一个脚印
+            </div>
+        </div>
+
+        <p style="font-size: 1.5rem; margin-top: 3rem; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);">
+            爱你，不止365天 ❤️
+        </p>
+    </section>
+    </div>
+
+    <!-- 弹窗 -->
+    <div class="love-popup" id="lovePopup">
+        <div>我爱你 </div>
+        <button onclick="hideLove()"
+            style="margin-top: 20px; padding: 10px 20px; background: #ff6b6b; color: white; border: none; border-radius: 20px; cursor: pointer;">❤️</button>
+    </div>
+
+    <script>
+        // 密码验证
+        function checkPassword() {
+            const password = document.getElementById('passwordInput').value;
+            const errorMessage = document.getElementById('errorMessage');
+
+            if (password === 'xhhbd') {
+                document.getElementById('passwordPage').style.display = 'none';
+                document.getElementById('mainContent').style.display = 'block';
+                showBigHeart();
+                initTypewriter();
+                initScrollSpy();
+            } else {
+                errorMessage.textContent = '密码错误，请重新输入爱的密码 💕';
+                document.getElementById('passwordInput').value = '';
+                document.getElementById('passwordInput').focus();
+                setTimeout(() => {
+                    errorMessage.textContent = '';
+                }, 3000);
+            }
+        }
+
+        // 回车键提交
+        document.getElementById('passwordInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                checkPassword();
+            }
+        });
+
+        // 页面加载完成后自动聚焦到输入框
+        window.addEventListener('load', function () {
+            document.getElementById('passwordInput').focus();
+        });
+
+        // 点击锁定容器时也聚焦到输入框
+        document.querySelector('.lock-container').addEventListener('click', function (e) {
+            if (e.target !== document.getElementById('passwordInput')) {
+                document.getElementById('passwordInput').focus();
+            }
+        });
+
+        // 显示大爱心
+        function showBigHeart() {
+            setTimeout(() => {
+                document.getElementById('bigHeart').classList.add('show');
+            }, 500);
+        }
+
+        // 打字机效果
+        function initTypewriter() {
+            const text = `亲爱的大宝，\n\n这一年真的过的好快，一眨眼已经是2025年的12月了，携手走过一周年，我真的好开心，上面几个照片是我挑的最喜欢的几张，配合时间轴的，煽情的话爷就不说那么多啦，如果要在这一周年里面挑一个我最喜欢的月份，那一定是4月，我们见了三次面嘿嘿。\n\n还有几个时间轴，没特别重要但是我很喜欢的，写在这里啦，2025.5.1五一我们一起过的，一起玩遍南昌，每天都开开心心的，无忧无虑，我们一起去K歌，去吃夜宵，一起逛商场，一起逛博物馆，还有好多好多...2025.9.1坐了一天一夜的火车去见我最爱的人，第一次坐这么久的火车但是我一点都不疲倦，心情还越来越激动！2025.12.2迎来一周年的我们还有你的19岁生日，我在2025年12月1日在电脑前敲出这段话，祝我们会有很多很多个一周年，祝大宝生日快乐，记得开开心心哟！\n\n谢谢你出现在我的生命里，让我的世界变得如此美好。未来的路还很长，我想和你一起慢慢走下去，看遍世间美景，经历人生百态。\n\n永远爱你的小宝`;
+
+            const element = document.getElementById('typewriterText');
+            let index = 0;
+            const speed = 50; // 每50ms一个字符，相当于每秒20个字符，比较适合阅读
+
+            function typeWriter() {
+                if (index < text.length) {
+                    if (text.charAt(index) === '\n') {
+                        element.innerHTML += '<br>';
+                    } else {
+                        element.innerHTML += text.charAt(index);
+                    }
+                    index++;
+                    setTimeout(typeWriter, speed);
+                } else {
+                    document.getElementById('continueBtn').style.display = 'block';
+                }
+            }
+
+            typeWriter();
+        }
+
+        // 显示我爱你弹窗
+        function showLove() {
+            document.getElementById('lovePopup').style.display = 'block';
+        }
+
+        function hideLove() {
+            document.getElementById('lovePopup').style.display = 'none';
+        }
+
+        // 滚动监听
+        function initScrollSpy() {
+            const sections = document.querySelectorAll('.section');
+            const navDots = document.querySelectorAll('.nav-dot');
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach((section, index) => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (pageYOffset >= sectionTop - 200) {
+                        current = index;
+                    }
+                });
+
+                navDots.forEach((dot, index) => {
+                    dot.classList.remove('active');
+                    if (index === current) {
+                        dot.classList.add('active');
+                    }
+                });
+            });
+        }
+
+        // 导航点击
+        function scrollToSection(index) {
+            const sections = document.querySelectorAll('.section');
+            sections[index].scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 照片点击事件（可以扩展为灯箱效果）
+        document.querySelectorAll('.photo-item').forEach(item => {
+            item.addEventListener('click', function () {
+                const caption = this.querySelector('.photo-caption').textContent;
+                alert('照片描述：' + caption);
+            });
+        });
+
+        // 移动端优化
+        if (window.innerWidth <= 768) {
+            // 移动端特殊处理
+            document.addEventListener('DOMContentLoaded', function () {
+                // 防止iOS Safari缩放
+                document.addEventListener('touchstart', function (event) {
+                    if (event.touches.length > 1) {
+                        event.preventDefault();
+                    }
+                });
+
+                let lastTouchEnd = 0;
+                document.addEventListener('touchend', function (event) {
+                    const now = (new Date()).getTime();
+                    if (now - lastTouchEnd <= 300) {
+                        event.preventDefault();
+                    }
+                    lastTouchEnd = now;
+                }, false);
+            });
+        }
+    </script>
+</body>
+
+</html>
